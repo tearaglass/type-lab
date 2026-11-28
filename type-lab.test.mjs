@@ -61,6 +61,17 @@ test("includes all requested research categories and mock contexts", async () =>
   }
 });
 
+test("every local font path is a real font file", async () => {
+  const metadata = JSON.parse(await read("metadata.json"));
+  // First four bytes of each font container: TrueType, OpenType/CFF, WOFF, WOFF2, legacy Apple TrueType.
+  const signatures = ["00010000", "4f54544f", "774f4646", "774f4632", "74727565"];
+  for (const font of metadata.fonts) {
+    assert.ok(!/(^|\/)(\._|__MACOSX\/)/.test(font.localFontPath), `macOS metadata file used as a font: ${font.localFontPath}`);
+    const bytes = await readFile(new URL(font.localFontPath, import.meta.url));
+    assert.ok(signatures.includes(bytes.subarray(0, 4).toString("hex")), `not a font file: ${font.localFontPath}`);
+  }
+});
+
 test("metadata schema requires provenance and licensing fields", async () => {
   const schema = JSON.parse(await read("metadata.schema.json"));
   const required = schema.properties.fonts.items.required;

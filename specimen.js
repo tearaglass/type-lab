@@ -1,8 +1,18 @@
+// A corrupted or hand-edited localStorage value should reset that list, not stop the lab from loading.
+function readStoredList(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+}
+
 const state = {
   fonts: [],
   visible: [],
-  pinned: new Set(JSON.parse(localStorage.getItem("type-lab:pinned") || "[]")),
-  favorites: new Set(JSON.parse(localStorage.getItem("type-lab:favorites") || "[]")),
+  pinned: new Set(readStoredList("type-lab:pinned")),
+  favorites: new Set(readStoredList("type-lab:favorites")),
   axisValues: {},
   project: null,
   customText: "",
@@ -129,6 +139,8 @@ function bindEvents(presets) {
 
 function keyboardControls(event) {
   if (event.target.matches("input, textarea, select")) return;
+  // Leave browser shortcuts like Cmd/Ctrl+P (print) and Cmd/Ctrl+D (bookmark) alone.
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
   if (event.key === "/") { event.preventDefault(); controls.search.focus(); }
   if (event.key.toLowerCase() === "p") { controls.pinnedOnly.checked = !controls.pinnedOnly.checked; applyFilters(); }
   if (event.key.toLowerCase() === "d") { controls.dark.checked = !controls.dark.checked; toggleContext(); }
@@ -331,7 +343,7 @@ function renderComparison() {
     });
     const controlled = document.createElement("div");
     controlled.className = "compare-line specimen-content user-controlled";
-    controlled.innerHTML = `<small>CONTROLLED SPECIMEN</small>${state.customText || sample("heading")}`;
+    controlled.innerHTML = `<small>CONTROLLED SPECIMEN</small>${state.customText ? escapeHtml(state.customText) : sample("heading")}`;
     column.append(controlled);
     grid.append(column);
   });

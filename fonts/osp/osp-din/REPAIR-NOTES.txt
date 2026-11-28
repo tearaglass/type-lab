@@ -1,0 +1,14 @@
+OSP-DIN-repaired.woff2 is a modified version of OSP-DIN.otf from
+https://gitlab.constantvzw.org/osp/foundry.osp-din (fonts/OSP-DIN.otf, master).
+
+Why: the upstream OSP-DIN.otf and webfonts/OSP-DIN.woff fail browser font
+validation ("OTS parsing error: CFF : Failed validating CharStrings INDEX").
+Accented letters use the deprecated CFF "seac" composition.
+
+What changed: every glyph was redrawn as a plain outline with fontTools
+(repair-cff-font.py in the lab root). Outlines, advance widths, cmap and
+OpenType features are kept; hinting and subroutines were dropped. Shapes
+differ only by rounding to whole font units (2048 UPM).
+
+License: unchanged, SIL Open Font License 1.1 (see OFL-1.1.txt). The original
+OSP-DIN.woff is kept beside this file.

@@ -1,0 +1,13 @@
+{
+  "name": "type-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lab": "node serve.mjs 3004",
+    "test": "node --test type-lab.test.mjs",
+    "test:lab": "node --test type-lab.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
