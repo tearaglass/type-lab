@@ -12,7 +12,8 @@ const files = [];
 for (const repo of repos.filter((repo) => !repo.fork)) {
   const tree = await fetch(`https://api.github.com/repos/velvetyne/${repo.name}/git/trees/${repo.default_branch}?recursive=1`, { headers }).then((r) => r.ok ? r.json() : null);
   if (!tree?.tree) continue;
-  const fontFiles = tree.tree.filter((file) => file.type === "blob" && /\.(woff2?|ttf|otf)$/i.test(file.path));
+  // Skip macOS AppleDouble "._" files and __MACOSX folders: they share a font extension but are not fonts.
+  const fontFiles = tree.tree.filter((file) => file.type === "blob" && /\.(woff2?|ttf|otf)$/i.test(file.path) && !/(^|\/)(\._|__MACOSX\/)/.test(file.path));
   const hasLicense = tree.tree.some((file) => file.type === "blob" && /(^|\/)(license|ofl|copyright)/i.test(file.path));
   if (!hasLicense) continue;
   for (const file of fontFiles) files.push({ repo, file });

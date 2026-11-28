@@ -106,6 +106,8 @@ h1 { font: 400 clamp(25px, 3.4vw, 48px)/.9 Georgia, serif; letter-spacing: -.035
 .notice.active { display: block; }
 .font-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); }
 .font-card { min-width: 0; padding: clamp(15px, 2vw, 28px); border-right: 1px solid var(--fg); border-bottom: 1px solid var(--fg); background: var(--bg); }
+/* Let the browser skip layout and painting for off-screen cards; "auto" remembers each card's real height once seen. */
+.font-card { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .font-card.is-pinned { box-shadow: inset 7px 0 0 var(--accent); }
 .reference-only { min-height: 160px; margin-top: 20px; border: 1px dashed color-mix(in srgb, var(--fg) 45%, transparent); display: grid; place-items: center; font: 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--fg) 55%, transparent); }
 .comparison-toolbar { display: flex; justify-content: flex-end; padding: 10px; border-bottom: 1px solid var(--fg); }

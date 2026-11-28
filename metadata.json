@@ -2906,9 +2906,9 @@
         "redistribution": "with-license"
       },
       "binaryDownloaded": true,
-      "localFontPath": "fonts/osp/osp-din/OSP-DIN.woff",
+      "localFontPath": "fonts/osp/osp-din/OSP-DIN-repaired.woff2",
       "price": null,
-      "notes": "",
+      "notes": "Local specimen is a repaired WOFF2 built from the upstream OTF because the published OTF/WOFF fail browser validation; see fonts/osp/osp-din/REPAIR-NOTES.txt.",
       "reasonsInteresting": "It brings norm-lettering logic into the lab through an actual collaborative reconstruction.",
       "researchDate": "2026-08-22"
     },
@@ -8498,112 +8498,6 @@
       "localFontPath": "fonts/velvetyne-imports/commune-nuit-debout-commune-nuit-debout-pochoir-web/Commune-Nuit_Debout_Pochoir_web.otf",
       "price": null,
       "notes": "Imported from the Commune-Nuit-Debout repository; keep the repository license with future redistribution.",
-      "reasonsInteresting": "Adds a niche independent-foundry specimen with a visible source trail.",
-      "researchDate": "2026-08-22",
-      "cssWeight": 400
-    },
-    {
-      "id": "velvetyne-typefesse-typefesse-claire-obscure-2",
-      "fontName": ". Typefesse Claire Obscure",
-      "familyName": ". Typefesse Claire Obscure",
-      "designer": null,
-      "foundry": "Velvetyne Type Foundry",
-      "sourceSite": "Velvetyne Type Foundry",
-      "sourceUrl": "https://github.com/velvetyne/Typefesse",
-      "categories": [
-        "experimental",
-        "display-atmospheric"
-      ],
-      "type": "display",
-      "description": ". Typefesse Claire Obscure is an independently published libre type specimen from Velvetyne’s public repository.",
-      "useCases": [
-        "titles",
-        "posters",
-        "type experiments"
-      ],
-      "availableWeights": [
-        "Repository cut"
-      ],
-      "availableStyles": [
-        "Roman"
-      ],
-      "italicAvailability": false,
-      "variableFont": false,
-      "variableAxes": [],
-      "openTypeFeatures": [],
-      "availableFormats": [
-        "OTF"
-      ],
-      "languageSupport": "Repository metadata not normalized",
-      "licenseName": "SIL Open Font License 1.1",
-      "licenseUrl": "https://openfontlicense.org/",
-      "licenseStatus": "free-open-source",
-      "commercialUseStatus": "permitted",
-      "webUseStatus": "permitted",
-      "permissions": {
-        "desktop": "permitted",
-        "web": "permitted",
-        "app": "permitted",
-        "commercial": "permitted",
-        "redistribution": "with-license"
-      },
-      "binaryDownloaded": true,
-      "localFontPath": "fonts/velvetyne-imports/typefesse-typefesse-claire-obscure/._Typefesse_Claire-Obscure.otf",
-      "price": null,
-      "notes": "Imported from the Typefesse repository; keep the repository license with future redistribution.",
-      "reasonsInteresting": "Adds a niche independent-foundry specimen with a visible source trail.",
-      "researchDate": "2026-08-22",
-      "cssWeight": 400
-    },
-    {
-      "id": "velvetyne-typefesse-typefesse-pleine-2",
-      "fontName": ". Typefesse Pleine",
-      "familyName": ". Typefesse Pleine",
-      "designer": null,
-      "foundry": "Velvetyne Type Foundry",
-      "sourceSite": "Velvetyne Type Foundry",
-      "sourceUrl": "https://github.com/velvetyne/Typefesse",
-      "categories": [
-        "experimental",
-        "display-atmospheric"
-      ],
-      "type": "display",
-      "description": ". Typefesse Pleine is an independently published libre type specimen from Velvetyne’s public repository.",
-      "useCases": [
-        "titles",
-        "posters",
-        "type experiments"
-      ],
-      "availableWeights": [
-        "Repository cut"
-      ],
-      "availableStyles": [
-        "Roman"
-      ],
-      "italicAvailability": false,
-      "variableFont": false,
-      "variableAxes": [],
-      "openTypeFeatures": [],
-      "availableFormats": [
-        "OTF"
-      ],
-      "languageSupport": "Repository metadata not normalized",
-      "licenseName": "SIL Open Font License 1.1",
-      "licenseUrl": "https://openfontlicense.org/",
-      "licenseStatus": "free-open-source",
-      "commercialUseStatus": "permitted",
-      "webUseStatus": "permitted",
-      "permissions": {
-        "desktop": "permitted",
-        "web": "permitted",
-        "app": "permitted",
-        "commercial": "permitted",
-        "redistribution": "with-license"
-      },
-      "binaryDownloaded": true,
-      "localFontPath": "fonts/velvetyne-imports/typefesse-typefesse-pleine/._Typefesse_Pleine.otf",
-      "price": null,
-      "notes": "Imported from the Typefesse repository; keep the repository license with future redistribution.",
       "reasonsInteresting": "Adds a niche independent-foundry specimen with a visible source trail.",
       "researchDate": "2026-08-22",
       "cssWeight": 400

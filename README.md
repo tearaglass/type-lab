@@ -6,13 +6,13 @@ The Type Lab contains only explicitly licensed local specimens for live browser 
 
 ## Run
 
-From the parent project:
+From this folder (Node 18+, no dependencies to install):
 
 ```sh
 npm run lab
 ```
 
-Open `http://127.0.0.1:3004`.
+Open `http://127.0.0.1:3004`. `serve.mjs` is a small localhost-only static server that does not serve dotfiles such as `.git/`. Run the checks with `npm test`.
 
 Pins are saved in browser `localStorage`. Candidate metadata and project presets remain plain JSON files that can be reviewed, versioned, or moved between machines.
 
